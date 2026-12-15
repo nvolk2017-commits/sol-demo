@@ -23,8 +23,8 @@
  <nav class="nav" id="nav">
   <i class="hl"></i>
   <a href="#" data-tab="home" aria-label="Главная"></a>
-  <a href="#" data-tab="book" aria-label="Календарь"></a>
-  <button class="plus" aria-label="Ещё"></button>
+  <a href="#" data-tab="cal" aria-label="Календарь"></a>
+  <button class="plus" aria-label="Новая запись"></button>
   <a href="#" data-tab="chat" aria-label="Чат"></a>
   <a href="#" data-tab="profile" aria-label="Профиль"></a>
  </nav>
@@ -34,7 +34,7 @@
 </div>
 <script src="app.js"></script>
 <script>
-document.querySelector('[data-tab=home]').innerHTML=ic.home;document.querySelector('[data-tab=book]').innerHTML=ic.cal;
+document.querySelector('[data-tab=home]').innerHTML=ic.home;document.querySelector('[data-tab=cal]').innerHTML=ic.cal;
 document.querySelector('.nav .plus').innerHTML=ic.plus;document.querySelector('[data-tab=chat]').innerHTML=ic.chat;document.querySelector('[data-tab=profile]').innerHTML=ic.user;setNav();
 </script>
 </body>
