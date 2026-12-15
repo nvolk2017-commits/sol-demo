@@ -111,7 +111,7 @@ const closeAll=()=>{while(sheets.length)close()};
 function drag(el){let y0=null,t0=0,dy=0,on=false;
  el.addEventListener('pointerdown',e=>{const sc=$('.sc',el);if(e.target.closest('input'))return;if(!e.target.closest('.grab')&&sc&&sc.scrollTop>0)return;y0=e.clientY;t0=performance.now();dy=0;on=false},{passive:true});
  el.addEventListener('pointermove',e=>{if(y0==null)return;dy=e.clientY-y0;if(!on&&dy>8){on=true;el.getAnimations().forEach(a=>{a.commitStyles?.();a.cancel()})}if(on){el.style.transform=`translateY(${Math.max(0,dy)}px)`;veil.style.opacity=Math.max(0,1-dy/420)}},{passive:true});
- const end=()=>{if(y0==null)return;const v=dy/(performance.now()-t0);y0=null;veil.style.opacity='';if(!on)return;if(dy>130||v>.55)close();else el.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,1.2,.3,1)',fill:'forwards'}).onfinish=()=>{el.style.transform=''}};
+ const end=()=>{if(y0==null)return;const v=dy/(performance.now()-t0);y0=null;veil.style.opacity='';if(!on)return;if(dy>130||v>.55)close();else el.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'}).onfinish=()=>{el.style.transform=''}};
  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
 veil.addEventListener('click',()=>close());
 window.addEventListener('popstate',()=>{if(ignorePop){ignorePop--;return}if($('#sv').classList.contains('on'))return closeStory();if(sheets.length)close(true);else if(stack.length>1)back(true)});
