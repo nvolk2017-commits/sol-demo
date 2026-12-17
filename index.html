@@ -17,25 +17,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 </head>
-<body>
+<body data-glass-source="#view">
 <div class="app" id="app">
  <div class="view" id="view"></div>
- <nav class="nav" id="nav">
-  <i class="hl"></i>
-  <a href="#" data-tab="home" aria-label="Главная"></a>
+ <nav class="nav" id="nav" data-glass="tabs">
+  <a href="#" data-tab="home" aria-label="Главная" class="active" aria-current="page"></a>
   <a href="#" data-tab="cal" aria-label="Календарь"></a>
-  <button class="plus" aria-label="Новая запись"></button>
   <a href="#" data-tab="chat" aria-label="Чат"></a>
   <a href="#" data-tab="profile" aria-label="Профиль"></a>
  </nav>
+ <button class="plus" id="plus" data-glass="button" aria-label="Новая запись"></button>
  <div class="veil" id="veil"></div>
  <div class="sv" id="sv"><div class="ph" id="svPh"></div><div class="bars" id="svBars"></div><button class="cl" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="tx"><div class="kick" id="svK"></div><h5 id="svH"></h5><p id="svP"></p></div></div>
  <div class="toast" id="toast"></div>
 </div>
+<script src="vendor/liquid-glass.min.js"></script>
 <script src="app.js"></script>
 <script>
 document.querySelector('[data-tab=home]').innerHTML=ic.home;document.querySelector('[data-tab=cal]').innerHTML=ic.cal;
-document.querySelector('.nav .plus').innerHTML=ic.plus;document.querySelector('[data-tab=chat]').innerHTML=ic.chat;document.querySelector('[data-tab=profile]').innerHTML=ic.user;setNav();
+document.querySelector('#plus').innerHTML=ic.plus;document.querySelector('[data-tab=chat]').innerHTML=ic.chat;document.querySelector('[data-tab=profile]').innerHTML=ic.user;setNav();
 </script>
 </body>
 </html>

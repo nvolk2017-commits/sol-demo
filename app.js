@@ -96,8 +96,8 @@ function back(fromPop){if(stack.length<2)return;if(!fromPop){ignorePop++;history
  el.animate([{transform:el.style.transform||'none'},{transform:'translateX(100%)'}],{duration:DT*.85,easing:EASE,fill:'forwards'}).onfinish=()=>el.remove();rerender();setNav()}
 function switchTab(t,p){if(t===tab&&stack.length==1&&!p){stack[0].scrollTo({top:0,behavior:'smooth'});return}vib();tab=t;const old=[...stack];const el=mk(t,p);stack=[el];view.appendChild(el);paint(el);
  el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:320,easing:EASE});old.forEach(o=>o.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}).onfinish=()=>o.remove());setNav();nav.classList.remove('mini')}
-function setNav(){$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.tab==tab));setNavHl();$('.composer')&&$('.composer').remove();if(stack[stack.length-1]?.dataset.name=='chat')composer()}
-function setNavHl(){const on=$('.nav a.on'),hl=$('.nav .hl');if(on){hl.style.opacity=1;hl.style.width=on.offsetWidth+'px';hl.style.transform=`translateX(${on.offsetLeft}px)`}else hl.style.opacity=0}
+function setNav(){$$('.nav a').forEach(a=>{const on=a.dataset.tab==tab;a.classList.toggle('on',on);a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});setNavHl();$('.composer')&&$('.composer').remove();if(stack[stack.length-1]?.dataset.name=='chat')composer()}
+function setNavHl(){const on=$('.nav a.on'),hl=$('.nav .hl');if(!hl)return;if(on){hl.style.opacity=1;hl.style.width=on.offsetWidth+'px';hl.style.transform=`translateX(${on.offsetLeft}px)`}else hl.style.opacity=0}
 function segInd(seg){const on=$('button.on',seg),ind=$('.ind',seg);if(on&&ind){ind.style.width=on.offsetWidth+'px';ind.style.transform=`translateX(${on.offsetLeft}px)`}}
 const veil=$('#veil');
 function sheet(render,opt={}){vib();const el=document.createElement('div');el.className='sheet float';
@@ -119,7 +119,7 @@ window.addEventListener('popstate',()=>{if(ignorePop){ignorePop--;return}if($('#
  view.addEventListener('touchstart',e=>{const t=e.touches[0];if(stack.length<2||t.clientX-app.getBoundingClientRect().left>26)return;x0=t.clientX;dx=0;t0=performance.now();el=stack[stack.length-1];prev=stack[stack.length-2];prev.getAnimations().forEach(a=>a.cancel());prev.style.transform='translateX(-28%)'},{passive:true});
  view.addEventListener('touchmove',e=>{if(x0==null)return;dx=Math.max(0,e.touches[0].clientX-x0);const k=dx/app.offsetWidth;el.style.transform=`translateX(${dx}px)`;prev.style.transform=`translateX(${-28*(1-k)}%)`},{passive:true});
  view.addEventListener('touchend',()=>{if(x0==null)return;const v=dx/(performance.now()-t0);x0=null;if(dx>app.offsetWidth*.33||v>.6){prev.style.transform='';back()}else{el.animate([{transform:`translateX(${dx}px)`},{transform:'none'}],{duration:260,easing:EASE}).onfinish=()=>{el.style.transform=''};prev.style.transform='';prev.animate([{transform:'translateX(-20%)'},{transform:'translateX(-28%)'}],{duration:260,fill:'forwards'})}})})();
-let lastY=0;document.addEventListener('scroll',e=>{const p=e.target;if(!p.classList||!p.classList.contains('page'))return;const y=p.scrollTop;if(Math.abs(y-lastY)<6)return;nav.classList.toggle('mini',y>lastY&&y>70);lastY=y},true);
+let lastY=0;document.addEventListener('scroll',e=>{const p=e.target;if(!p.classList||!p.classList.contains('page'))return;const y=p.scrollTop;if(Math.abs(y-lastY)<6)return;lastY=y},true);
 nav.addEventListener('transitionend',setNavHl);
 app.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.pressable,a');if(b){b.classList.add('pressed');const up=()=>{b.classList.remove('pressed');removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)}},{passive:true});
 let toastT;function toast(t){const el=$('#toast');el.innerHTML=ic.check+'<span>'+t+'</span>';el.classList.add('on');vib(14);clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)}
@@ -227,7 +227,7 @@ PAGES.room=p=>{const c=p.r,r=ROOMS[c];p.dur=p.dur||30;p.cl=p.cl||1;const cols=Ar
  ${DUR.map(d=>`<div class="prow ${d==p.dur?'on':''}" style="grid-template-columns:${gt}"><span>${durT(d)}</span>${cols.map(n=>`<button class="cell ${d==p.dur&&n==p.cl?'on':''}" data-act="cell" data-d="${d}" data-n="${n}">${N(price(c,d,same?1:n))}</button>`).join('')}</div>`).join('')}</div>
  <ul class="bul"><li>После аренды 0 минут на подготовку зала.</li><li>Бесплатная отмена — не позднее чем за 1 ч до начала, позже удерживается 20% стоимости.</li><li>Оплата в студии, депозитом, кэшбэком или абонементом.</li></ul>
  <button class="btn w pri" data-act="roombook">Забронировать · ${R(price(c,p.dur,same?1:p.cl))}</button>`};
-PAGES.room.after=el=>{const img=$('#heroImg',el);el.addEventListener('scroll',()=>{img.style.transform=`translateY(${el.scrollTop*.3}px)`},{passive:true})};
+PAGES.room.after=el=>{const img=$('#heroImg',el);try{window.LiquidGlass&&LiquidGlass.glass($('.hero .back',el),{type:'clear',source:img})}catch(e){}el.addEventListener('scroll',()=>{img.style.transform=`translateY(${el.scrollTop*.3}px)`},{passive:true})};
 
 /* ---------- МОИ БРОНИРОВАНИЯ ---------- */
 PAGES.bookings=(p,back)=>{p.t=p.t||'up';const L=p.t=='up'?upcoming():p.t=='past'?past():S.bk.filter(b=>b.st=='cancel').sort((a,b)=>at(b)-at(a));
@@ -312,7 +312,7 @@ const A={
 };
 app.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;e.preventDefault();const f=A[t.dataset.act];f&&f(t.dataset,t)});
 nav.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();e.stopPropagation();closeAll();switchTab(a.dataset.tab)}});
-$('.nav .plus').addEventListener('click',e=>{e.stopPropagation();vib();newBooking()});
+$('#plus').addEventListener('click',e=>{e.stopPropagation();vib();newBooking()});
 
 history.replaceState({d:1},'');
 (function(){const el=mk('home');stack=[el];view.appendChild(el);paint(el);
